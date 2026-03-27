@@ -1,0 +1,120 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Certificates (sensitive)
+*.p12
+*.pfx
+private/
+*.key
+
+# Logs
+*.log
+logs/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Ruff
+.ruff_cache/
+
+# Session files
+session-*.md
+
+# Old/backup files
+*_old.py
+*.bak
+*.old
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# ZIP archives (already extracted)
+WinDivert-*.zip
+
+# OMC
+.omc/
+
+# Windows reserved names
+nul
+CON
+PRN
+AUX
+COM1
+COM2
+COM3
+COM4
+COM5
+COM6
+COM7
+COM8
+COM9
+LPT1
+LPT2
+LPT3
+LPT4
+LPT5
+LPT6
+LPT7
+LPT8
+LPT9
+
+# Large binary files
+*.dll
+*.sys
+*.cat
+
+# Binary directories
+WinDivert-*/
+
+# Archive (old backups)
+archive/
+
+# Session files
+session-*.md
+test_report.txt

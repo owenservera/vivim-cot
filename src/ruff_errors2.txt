@@ -1,0 +1,369 @@
+warning: The top-level linter settings are deprecated in favour of their counterparts in the `lint` section. Please update the following options in `C:\0-BlackBoxProject-0\chain-of-trust\TOOLKIT\pyproject.toml`:
+  - 'ignore' -> 'lint.ignore'
+  - 'select' -> 'lint.select'
+  - 'isort' -> 'lint.isort'
+E402 Module level import not at top of file
+  --> aitk\capture\__init__.py:12:1
+   |
+10 |     sys.path.insert(0, str(src_path))
+11 |
+12 | from aitk.capture.proxy import UniversalAICapture, addons
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+13 |
+14 | __all__ = ["UniversalAICapture", "addons"]
+   |
+
+F401 `mitmproxy.http` imported but unused; consider using `importlib.util.find_spec` to test for availability
+  --> aitk\capture\proxy.py:35:12
+   |
+34 | try:
+35 |     import mitmproxy.http
+   |            ^^^^^^^^^^^^^^
+36 |     from mitmproxy import ctx
+   |
+help: Remove unused import: `mitmproxy.http`
+
+F401 `mitmproxy.ctx` imported but unused; consider using `importlib.util.find_spec` to test for availability
+  --> aitk\capture\proxy.py:36:27
+   |
+34 | try:
+35 |     import mitmproxy.http
+36 |     from mitmproxy import ctx
+   |                           ^^^
+37 |
+38 |     MITMPROXY_AVAILABLE = True
+   |
+help: Remove unused import: `mitmproxy.ctx`
+
+F401 `aitk.classifier.ClassificationResult` imported but unused; consider using `importlib.util.find_spec` to test for availability
+  --> aitk\capture\proxy.py:45:54
+   |
+44 | try:
+45 |     from aitk.classifier import AITrafficClassifier, ClassificationResult
+   |                                                      ^^^^^^^^^^^^^^^^^^^^
+46 |     from aitk.classifier_webui import WebUIClassifier
+47 |     from aitk.vault import Vault
+   |
+help: Remove unused import: `aitk.classifier.ClassificationResult`
+
+SIM102 Use a single `if` statement instead of nested `if` statements
+   --> aitk\classifier_webui.py:425:17
+    |
+423 |                       or data.get("input", "")
+424 |                   )
+425 | /                 if isinstance(prompt_text, str) and len(prompt_text) > 5:
+426 | |                     if score >= 8:
+    | |__________________________________^
+427 |                           return WebUIMatch(
+428 |                               is_ai=True,
+    |
+help: Combine `if` statements using `and`
+
+F811 Redefinition of unused `providers` from line 123
+   --> aitk\cli\main.py:182:5
+    |
+181 | @app.command()
+182 | def providers(refresh: bool = typer.Option(False, "--refresh", "-r", help="Refresh from LiteLLM")):
+    |     ^^^^^^^^^ `providers` redefined here
+183 |     """Show all detected AI providers (optionally refresh from LiteLLM)"""
+184 |     from ..classifier import AITrafficClassifier
+    |
+   ::: aitk\cli\main.py:123:5
+    |
+122 | @app.command()
+123 | def providers():
+    |     --------- previous definition of `providers` here
+124 |     """Show all detected AI providers"""
+125 |     v = Vault()
+    |
+help: Remove definition: `providers`
+
+SIM102 Use a single `if` statement instead of nested `if` statements
+   --> aitk\providers\litellm_sync.py:107:9
+    |
+105 |           """
+106 |           # Check if we should use cache
+107 | /         if use_cache and self.cache_file.exists() and not force_refresh:
+108 | |             # Check if cache is recent (< 24 hours)
+109 | |             if self._is_cache_fresh():
+    | |______________________________________^
+110 |                   logger.info("Using cached provider list (fresh)")
+111 |                   try:
+    |
+help: Combine `if` statements using `and`
+
+SIM102 Use a single `if` statement instead of nested `if` statements
+   --> aitk\providers\litellm_sync.py:192:25
+    |
+190 |                           parsed = urlparse(base_url)
+191 |                           domain = parsed.netloc
+192 | /                         if domain:
+193 | |                             # Use provider name as label if not already mapped
+194 | |                             if domain not in domain_map:
+    | |________________________________________________________^
+195 |                                   domain_map[domain] = provider.title()
+196 |                       except Exception:
+    |
+help: Combine `if` statements using `and`
+
+E402 Module level import not at top of file
+  --> aitk\test_capture.py:36:1
+   |
+34 |     sys.path.insert(0, str(project_root))
+35 |
+36 | import contextlib
+   | ^^^^^^^^^^^^^^^^^
+37 |
+38 | from aitk.classifier import AITrafficClassifier
+   |
+
+E402 Module level import not at top of file
+  --> aitk\test_capture.py:38:1
+   |
+36 | import contextlib
+37 |
+38 | from aitk.classifier import AITrafficClassifier
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+39 | from aitk.classifier_webui import WebUIClassifier
+40 | from aitk.config import settings
+   |
+
+E402 Module level import not at top of file
+  --> aitk\test_capture.py:39:1
+   |
+38 | from aitk.classifier import AITrafficClassifier
+39 | from aitk.classifier_webui import WebUIClassifier
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+40 | from aitk.config import settings
+41 | from aitk.vault import Vault
+   |
+
+E402 Module level import not at top of file
+  --> aitk\test_capture.py:40:1
+   |
+38 | from aitk.classifier import AITrafficClassifier
+39 | from aitk.classifier_webui import WebUIClassifier
+40 | from aitk.config import settings
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+41 | from aitk.vault import Vault
+   |
+
+E402 Module level import not at top of file
+  --> aitk\test_capture.py:41:1
+   |
+39 | from aitk.classifier_webui import WebUIClassifier
+40 | from aitk.config import settings
+41 | from aitk.vault import Vault
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+42 |
+43 | #
+   |
+
+E402 Module level import not at top of file
+  --> aitk\webui\app.py:18:1
+   |
+16 |     sys.path.insert(0, str(src_path))
+17 |
+18 | import logging
+   | ^^^^^^^^^^^^^^
+19 | import os
+20 | import subprocess
+   |
+
+E402 Module level import not at top of file
+  --> aitk\webui\app.py:19:1
+   |
+18 | import logging
+19 | import os
+   | ^^^^^^^^^
+20 | import subprocess
+21 | import threading
+   |
+
+E402 Module level import not at top of file
+  --> aitk\webui\app.py:20:1
+   |
+18 | import logging
+19 | import os
+20 | import subprocess
+   | ^^^^^^^^^^^^^^^^^
+21 | import threading
+22 | import time
+   |
+
+E402 Module level import not at top of file
+  --> aitk\webui\app.py:21:1
+   |
+19 | import os
+20 | import subprocess
+21 | import threading
+   | ^^^^^^^^^^^^^^^^
+22 | import time
+23 | import webbrowser
+   |
+
+E402 Module level import not at top of file
+  --> aitk\webui\app.py:22:1
+   |
+20 | import subprocess
+21 | import threading
+22 | import time
+   | ^^^^^^^^^^^
+23 | import webbrowser
+   |
+
+E402 Module level import not at top of file
+  --> aitk\webui\app.py:23:1
+   |
+21 | import threading
+22 | import time
+23 | import webbrowser
+   | ^^^^^^^^^^^^^^^^^
+24 |
+25 | import uvicorn
+   |
+
+E402 Module level import not at top of file
+  --> aitk\webui\app.py:25:1
+   |
+23 | import webbrowser
+24 |
+25 | import uvicorn
+   | ^^^^^^^^^^^^^^
+26 | from fastapi import FastAPI, HTTPException
+27 | from fastapi.middleware.cors import CORSMiddleware
+   |
+
+E402 Module level import not at top of file
+  --> aitk\webui\app.py:26:1
+   |
+25 | import uvicorn
+26 | from fastapi import FastAPI, HTTPException
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+27 | from fastapi.middleware.cors import CORSMiddleware
+28 | from fastapi.responses import HTMLResponse
+   |
+
+E402 Module level import not at top of file
+  --> aitk\webui\app.py:27:1
+   |
+25 | import uvicorn
+26 | from fastapi import FastAPI, HTTPException
+27 | from fastapi.middleware.cors import CORSMiddleware
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+28 | from fastapi.responses import HTMLResponse
+   |
+
+E402 Module level import not at top of file
+  --> aitk\webui\app.py:28:1
+   |
+26 | from fastapi import FastAPI, HTTPException
+27 | from fastapi.middleware.cors import CORSMiddleware
+28 | from fastapi.responses import HTMLResponse
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+29 |
+30 | from aitk import Vault, settings
+   |
+
+E402 Module level import not at top of file
+  --> aitk\webui\app.py:30:1
+   |
+28 | from fastapi.responses import HTMLResponse
+29 |
+30 | from aitk import Vault, settings
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+31 | from aitk.cert_manager import CertificateManager
+32 | from aitk.classifier import AITrafficClassifier
+   |
+
+E402 Module level import not at top of file
+  --> aitk\webui\app.py:31:1
+   |
+30 | from aitk import Vault, settings
+31 | from aitk.cert_manager import CertificateManager
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+32 | from aitk.classifier import AITrafficClassifier
+33 | from aitk.providers.litellm_sync import LiteLLMProviderSync
+   |
+
+E402 Module level import not at top of file
+  --> aitk\webui\app.py:32:1
+   |
+30 | from aitk import Vault, settings
+31 | from aitk.cert_manager import CertificateManager
+32 | from aitk.classifier import AITrafficClassifier
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+33 | from aitk.providers.litellm_sync import LiteLLMProviderSync
+   |
+
+E402 Module level import not at top of file
+  --> aitk\webui\app.py:33:1
+   |
+31 | from aitk.cert_manager import CertificateManager
+32 | from aitk.classifier import AITrafficClassifier
+33 | from aitk.providers.litellm_sync import LiteLLMProviderSync
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+34 |
+35 | # Configure logging
+   |
+
+SIM102 Use a single `if` statement instead of nested `if` statements
+  --> aitk\webui\app.py:71:9
+   |
+69 |       """Background thread that monitors mitmdump process."""
+70 |       while not state.watchdog_stop_event.is_set():
+71 | /         if state.is_running and state.process:
+72 | |             # Check if process is still running
+73 | |             if state.process.poll() is not None:
+   | |________________________________________________^
+74 |                   # Process has exited
+75 |                   logger.warning(f"mitmdump process exited unexpectedly (code: {state.process.returncode})")
+   |
+help: Combine `if` statements using `and`
+
+B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling
+   --> aitk\webui\app.py:350:9
+    |
+348 |     except Exception as e:
+349 |         logger.error(f"Failed to start capture: {e}")
+350 |         raise HTTPException(status_code=500, detail=str(e))
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+
+B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling
+   --> aitk\webui\app.py:395:9
+    |
+393 |     except Exception as e:
+394 |         logger.error(f"Failed to stop capture: {e}")
+395 |         raise HTTPException(status_code=500, detail=str(e))
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+
+B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling
+   --> aitk\webui\app.py:470:9
+    |
+468 |         }
+469 |     except Exception as e:
+470 |         raise HTTPException(status_code=500, detail=str(e))
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+
+E402 Module level import not at top of file
+   --> aitk\webui\app.py:562:1
+    |
+560 | #
+561 |
+562 | import atexit
+    | ^^^^^^^^^^^^^
+563 | import contextlib
+    |
+
+E402 Module level import not at top of file
+   --> aitk\webui\app.py:563:1
+    |
+562 | import atexit
+563 | import contextlib
+    | ^^^^^^^^^^^^^^^^^
+    |
+
+Found 33 errors.

@@ -1,0 +1,138 @@
+# AITK Configuration
+# Copy this to ~/.aitk/config.yaml and customize
+
+# ============================================================================
+# CAPTURE SETTINGS
+# ============================================================================
+capture:
+  # Capture mode: "proxy" (system proxy) or "windivert" (kernel-level) or "both"
+  mode: proxy
+  
+  # Proxy settings
+  proxy:
+    port: 8080
+    host: "127.0.0.1"
+    # Transparent mode (Linux/macOS only)
+    transparent: false
+  
+  # WinDivert settings (Windows only, requires Admin)
+  windivert:
+    enabled: false
+    # Capture only specific ports (empty = all)
+    ports: [80, 443, 8080, 8443]
+    # Filter expression (WinDivert syntax)
+    filter: "tcp.DstPort == 443 or tcp.DstPort == 80"
+
+  # TLS/SSL interception
+  tls:
+    enabled: true
+    # CA certificate directory (defaults to ~/.aitk/certs/)
+    cert_dir: null
+    # Auto-install CA cert to system trust store (requires admin)
+    auto_install_cert: false
+
+# ============================================================================
+# DETECTION SETTINGS  
+# ============================================================================
+detection:
+  # Minimum confidence score (0.0-1.0) to classify as AI traffic
+  confidence_threshold: 0.6
+  
+  # Custom AI provider domains (added to built-in list)
+  custom_domains:
+    # "api.custom-ai.com": "CustomAI"
+  
+  # Custom URL patterns (regex)
+  custom_url_patterns:
+    # - pattern: "/v2/generate"
+    #   score: 8
+
+# ============================================================================
+# STORAGE SETTINGS
+# ============================================================================
+storage:
+  # Database path (defaults to ~/.aitk/vault.db)
+  database_path: null
+  
+  # Retention policy
+  retention:
+    # Maximum age in days (0 = forever)
+    max_age_days: 0
+    # Maximum database size in MB (0 = unlimited)
+    max_size_mb: 0
+    # Cleanup interval in hours
+    cleanup_interval_hours: 24
+  
+  # Backup settings
+  backup:
+    enabled: false
+    # Backup directory (defaults to ~/.aitk/backups/)
+    directory: null
+    # Backup interval in hours
+    interval_hours: 24
+    # Number of backups to keep
+    keep_count: 7
+
+# ============================================================================
+# WEB UI SETTINGS
+# ============================================================================
+web:
+  enabled: true
+  host: "127.0.0.1"
+  port: 3000
+  # Open browser on start
+  open_browser: true
+  # Theme: "light", "dark", "auto"
+  theme: "dark"
+
+# ============================================================================
+# AI BACKEND SETTINGS (for chat agent enhancement)
+# ============================================================================
+ai_backend:
+  # Enable AI-enhanced chat (optional, works without it)
+  enabled: false
+  
+  # Backend type: "openai", "anthropic", "ollama", "custom"
+  type: ollama
+  
+  # API settings (use env vars for secrets!)
+  # url: "http://localhost:11434/v1/chat/completions"
+  # model: "llama3"
+  # api_key: null  # Set via AITK_AI_API_KEY env var
+
+# ============================================================================
+# LOGGING SETTINGS
+# ============================================================================
+logging:
+  # Log level: "DEBUG", "INFO", "WARNING", "ERROR"
+  level: INFO
+  
+  # Log file (defaults to ~/.aitk/aitk.log)
+  file: null
+  
+  # Max log file size in MB
+  max_size_mb: 10
+  
+  # Number of log files to keep
+  backup_count: 5
+
+# ============================================================================
+# ADVANCED SETTINGS
+# ============================================================================
+advanced:
+  # Skip capture for these domains (exact match or regex)
+  skip_domains:
+    - "localhost"
+    - "127.0.0.1"
+    - "*.local"
+  
+  # Skip capture for processes (Windows only)
+  skip_processes:
+    - "aitk.exe"
+    - "python.exe"
+  
+  # Maximum request body size to capture (MB)
+  max_body_size_mb: 10
+  
+  # Enable debug mode (more verbose logging, no cert verification)
+  debug: false

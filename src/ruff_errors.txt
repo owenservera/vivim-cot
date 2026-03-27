@@ -1,0 +1,27 @@
+warning: The top-level linter settings are deprecated in favour of their counterparts in the `lint` section. Please update the following options in `C:\0-BlackBoxProject-0\chain-of-trust\TOOLKIT\pyproject.toml`:
+  - 'ignore' -> 'lint.ignore'
+  - 'select' -> 'lint.select'
+  - 'isort' -> 'lint.isort'
+F821 Undefined name `threading`
+   --> aitk\cert_manager.py:367:13
+    |
+365 |                     pass
+366 |             
+367 |             threading.Thread(target=cleanup, daemon=True).start()
+    |             ^^^^^^^^^
+368 |
+369 |             return True, "Certificate installation started (UAC prompt shown)"
+    |
+
+F821 Undefined name `possible_paths`
+   --> aitk\test_capture.py:439:61
+    |
+437 |                     False,
+438 |                     "CA certificate not found",
+439 |                     "Checked: " + ", ".join(str(p) for p in possible_paths),
+    |                                                             ^^^^^^^^^^^^^^
+440 |                     "Run: echo '' | mitmdump --set confdir=. -p 0",
+441 |                 )
+    |
+
+Found 2 errors.
